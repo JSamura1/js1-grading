@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211d1a">
+  <meta name="description" content="JS1 Grading — реєстр колекційних карток і сертифікатів.">
+  <title>JS1 Grading — Реєстр сертифікатів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="JS1 Grading — головна">
+      <span class="brand-mark">JS<span>1</span></span>
+      <span class="brand-name">GRADING</span>
+    </a>
+    <span class="header-note">CARD CERTIFICATE REGISTRY</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">JS1 · COLLECTOR CARD AUTHENTICATION</p>
+      <h1>РЕЄСТР<br><span>СЕРТИФІКАТІВ</span></h1>
+      <p class="hero-copy">Перевірка реєстраційного номера та перегляд інформації про картку.</p>
+
+      <form class="search-panel" id="certificate-search">
+        <label for="certificate-id">НОМЕР СЕРТИФІКАТА</label>
+        <div class="search-row">
+          <input id="certificate-id" name="certificate-id" type="text"
+                 placeholder="Наприклад, JS1-000001" autocomplete="off"
+                 aria-describedby="search-message">
+          <button type="submit">ПЕРЕВІРИТИ <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="search-message" class="search-message" role="status">Введіть номер, зазначений на етикетці.</p>
+      </form>
+    </section>
+
+    <section class="registry-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PUBLIC DATABASE</p>
+          <h2>ЗАПИСИ РЕЄСТРУ</h2>
+        </div>
+        <span class="record-count">01 RECORD</span>
+      </div>
+
+      <a class="record-card" href="./certificates/JS1-000001.html">
+        <span class="record-index">№ 001</span>
+        <span class="record-main">
+          <strong>MRSILLY_BOY</strong>
+          <small>ЗЛОДІЙ ІЗ ВРАТ БАЛДУРА</small>
+        </span>
+        <span class="record-id">JS1-000001</span>
+        <span class="record-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <p class="notice">JS1 Grading — незалежний авторський реєстр колекційних карток. Запис у реєстрі підтверджує наявність відповідного запису в базі JS1.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>JS1 GRADING</span>
+    <span>COLLECT · PRESERVE · VERIFY</span>
+  </footer>
+
+  <script>
+    const form = document.getElementById('certificate-search');
+    const input = document.getElementById('certificate-id');
+    const message = document.getElementById('search-message');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input.value.trim().toUpperCase().replace(/\s+/g, '');
+      if (value === 'JS1-000001' || value === '000001') {
+        window.location.href = './certificates/JS1-000001.html';
+      } else if (!value) {
+        message.textContent = 'Спочатку введіть номер сертифіката.';
+      } else {
+        message.textContent = 'Сертифікат із таким номером не знайдено.';
+      }
+    });
+  </script>
+</body>
+</html>
